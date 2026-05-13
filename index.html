@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEANDR🌸 - Precificação</title>
+    
+    <link rel="manifest" href="manifest.json">
+    
+    <meta name="theme-color" content="#f472b6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fff1f2; font-family: 'Montserrat', sans-serif; color: #1a1a1a; }
+        .card-luxo { background: white; border-radius: 1.5rem; border: 1px solid #fecdd3; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .input-karita { width: 100%; padding: 0.7rem; border-radius: 0.6rem; border: 1px solid #fda4af; outline: none; font-size: 0.9rem; }
+        .input-karita:focus { border-color: #f472b6; background: #fffafb; }
+        .label-karita { font-weight: 700; color: #881337; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.2rem; display: block; }
+        .btn-gold { background: #be123c; color: #fff; font-weight: 700; padding: 1rem; border-radius: 0.8rem; width: 100%; text-transform: uppercase; cursor: pointer; border: none; }
+        .btn-reset { background: #ef4444; color: #fff; font-weight: 700; padding: 0.6rem; border-radius: 0.8rem; width: 100%; text-transform: uppercase; cursor: pointer; border: none; margin-top: 10px; font-size: 0.7rem; }
+        .btn-download { background: #db2777; color: #fff; font-weight: 700; padding: 0.8rem; border-radius: 0.8rem; width: 100%; text-transform: uppercase; cursor: pointer; border: none; margin-top: 10px; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .item-extrato { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #ffe4e6; font-size: 13px; }
+        .aviso-custo { font-size: 0.7rem; color: #9f1239; background: #fff1f2; padding: 8px; border-radius: 8px; border-left: 4px solid #f472b6; margin-top: 5px; }
+        .aviso-ponto { font-size: 0.65rem; color: #059669; background: #ecfdf5; padding: 6px; border-radius: 6px; border-left: 4px solid #10b981; margin-top: 5px; font-weight: 500; }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="max-w-lg mx-auto card-luxo overflow-hidden">
+        <div class="p-5 border-b border-rose-100 flex flex-col text-left">
+            <div class="flex items-center gap-2">
+                <h1 class="text-2xl font-black leading-none uppercase tracking-tighter text-rose-600">LEANDR🌸</h1>
+            </div>
+            <span class="text-[10px] tracking-[5px] text-rose-400 uppercase font-bold">precificação</span>
+        </div>
+
+        <div class="p-5 space-y-4">
+            <div>
+                <label class="label-karita">Descrição do Produto</label>
+                <input type="text" id="desc_produto" placeholder="Ex: Vestido Floral" class="input-karita">
+            </div>
+
+            <div class="space-y-3">
+                <h2 class="text-[10px] font-black text-rose-300 uppercase tracking-widest italic border-b border-rose-100 pb-1">01. Custo de Aquisição (CMV)</h2>
+                <div>
+                    <label class="label-karita">Valor Unitário de Compra</label>
+                    <input type="text" id="v_compra" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="label-karita">Qtd do Lote</label>
+                        <input type="number" id="q_pecas" placeholder="Ex: 30" class="input-karita">
+                    </div>
+                    <div>
+                        <label class="label-karita">Frete do Fornecedor</label>
+                        <input type="text" id="v_frete" placeholder="Total Lote" class="input-karita" oninput="mascaraMoeda(this)">
+                    </div>
+                </div>
+                <div class="aviso-custo">⚠️ <b>Cálculo:</b> (Unidade × Qtd) + Frete = <b>Valor Real da Compra</b>.</div>
+            </div>
+
+            <div class="bg-rose-50/50 p-4 rounded-xl space-y-3 border border-rose-100 shadow-inner">
+                <h2 class="text-[10px] font-black text-rose-300 uppercase tracking-widest italic">02. Custos Fixos Mensais (CF)</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="label-karita">Ponto (Aluguel)</label>
+                        <input type="text" id="v_ponto" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                        <div class="aviso-ponto">🏠 Ponto próprio? Deixe R$ 0.</div>
+                    </div>
+                    <div>
+                        <label class="label-karita">Luz/Energia</label>
+                        <input type="text" id="v_luz" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                    </div>
+                    <div>
+                        <label class="label-karita">Água</label>
+                        <input type="text" id="v_agua" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                    </div>
+                    <div>
+                        <label class="label-karita">Internet/Net</label>
+                        <input type="text" id="v_net" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="label-karita">Sacola/Embalagem</label>
+                    <input type="text" id="v_sacola" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                </div>
+                <div>
+                    <label class="label-karita">Gasto Motoboy</label>
+                    <input type="text" id="v_moto" placeholder="R$ 0,00" class="input-karita" oninput="mascaraMoeda(this)">
+                </div>
+                <div class="col-span-2">
+                    <label class="label-karita">Pró-labore (Dinheiro do Dono)</label>
+                    <input type="text" id="v_salario" placeholder="Salário Mensal" class="input-karita" oninput="mascaraMoeda(this)">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="label-karita">Taxa Máquina %</label>
+                    <input type="text" id="t_taxa" placeholder="0,0%" class="input-karita" oninput="mascaraPorcentagem(this)" onkeydown="checkDelete(event, this)">
+                </div>
+                <div>
+                    <label class="label-karita">Margem Lucro %</label>
+                    <input type="text" id="t_lucro" placeholder="Margem Líquida" class="input-karita" oninput="mascaraPorcentagem(this)" onkeydown="checkDelete(event, this)">
+                </div>
+            </div>
+            
+            <div>
+                <label class="label-karita text-rose-700">Desconto À Vista / PIX %</label>
+                <input type="text" id="t_pix" placeholder="Ex: 10%" class="input-karita border-rose-200" oninput="mascaraPorcentagem(this)" onkeydown="checkDelete(event, this)">
+            </div>
+
+            <button onclick="calcularKarita()" class="btn-gold shadow-lg">Gerar Preço de Venda Sugerido</button>
+            <button onclick="window.location.reload()" class="btn-reset">⚠️ Restaurar Sistema</button>
+
+            <div id="resultado" class="hidden mt-6 space-y-4 pb-12">
+                <div class="text-center p-6 bg-rose-900 rounded-3xl text-white shadow-xl border-b-4 border-rose-500">
+                    <p id="res_nome_prod" class="text-rose-300 font-bold uppercase text-[12px] mb-1 italic tracking-widest"></p>
+                    <p class="text-[10px] uppercase font-bold opacity-60 mb-1 tracking-widest">Preço Sugerido (Etiqueta)</p>
+                    <h2 id="res_venda" class="text-5xl font-black">R$ 0,00</h2>
+                </div>
+
+                <div class="p-4 bg-rose-50 border border-rose-200 rounded-2xl text-center shadow-sm">
+                    <p class="text-[10px] font-bold text-rose-700 uppercase tracking-widest">Preço Especial (Dinheiro ou PIX)</p>
+                    <b id="res_venda_pix" class="text-3xl text-rose-800">R$ 0,00</b>
+                </div>
+
+                <div class="p-5 bg-white border border-rose-200 rounded-2xl shadow-sm">
+                    <h3 class="text-[10px] font-black text-rose-400 uppercase mb-3 tracking-widest italic underline text-center">Análise de Faturamento e Lucros</h3>
+                    <div class="item-extrato"><span>📦 CMV + Frete (Peça):</span><b id="res_forn">R$ 0,00</b></div>
+                    <div class="item-extrato"><span>🏢 Gastos Fixos Totais Mês:</span><b id="res_fixo_total">R$ 0,00</b></div>
+                    <div class="item-extrato text-rose-700 font-bold"><span>📊 Faturamento Mínimo Mês:</span><b id="res_faturamento">R$ 0,00</b></div>
+                    <div class="item-extrato text-red-600"><span>💳 Taxa Máquina (Peça):</span><b id="res_taxa_val">R$ 0,00</b></div>
+                    <div class="item-extrato font-bold text-red-500 underline"><span>⚠️ Mínimo p/ Não Perder (Peça):</span><b id="res_min_lista">R$ 0,00</b></div>
+                    
+                    <div class="mt-3 pt-3 border-t border-dotted border-rose-200">
+                        <div class="item-extrato text-rose-600"><span>📈 Lucro Bruto (Por Peça):</span><b id="res_lucro_puro">R$ 0,00</b></div>
+                        <div id="label_salario_lote" class="item-extrato text-rose-800 font-bold"><span>👤 Seu Pró-labore neste Lote:</span><b id="res_salario_lote">R$ 0,00</b></div>
+                        <div id="label_contribuicao" class="item-extrato text-rose-700 font-bold"><span>💰 Contribuição deste Lote p/ Custos:</span><b id="res_contribuicao_lote">R$ 0,00</b></div>
+                        <div id="label_lucro_lote" class="item-extrato text-rose-700 font-bold"><span>💵 Lucro Total deste Lote:</span><b id="res_lucro_lote">R$ 0,00</b></div>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-t border-rose-200 flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase italic">Saldo Líquido p/ Peça:</span>
+                        <b id="res_liquido" class="text-xl text-green-600">R$ 0,00</b>
+                    </div>
+                </div>
+
+                <button onclick="baixarRelatorio()" class="btn-download">📥 Baixar Relatório Completo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // REGISTRO DO SERVICE WORKER
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('App pronto!'))
+                .catch(err => console.log('Erro no App:', err));
+            });
+        }
+
+        function checkDelete(e, i) { if (e.key === "Backspace") { i.value = ""; } }
+        function mascaraMoeda(i) {
+            let v = i.value.replace(/\D/g, '');
+            if (v === "") { i.value = ""; return; }
+            v = (v / 100).toFixed(2) + '';
+            v = v.replace(".", ",").replace(/(\d)(\d{3})(\d{3}),/g, "$1.$2.$3,").replace(/(\d)(\d{3}),/g, "$1.$2,");
+            i.value = "R$ " + v;
+        }
+        
+        function mascaraPorcentagem(i) {
+            let v = i.value.replace(/[^\d]/g, ''); 
+            if (v === "") { i.value = ""; return; }
+            if (v.length > 2) {
+                v = v.slice(0, v.length - 2) + ',' + v.slice(v.length - 2);
+            }
+            i.value = v + "%";
+        }
+
+        function parseV(id) {
+            let v = document.getElementById(id).value.replace("R$ ", "").replace(/\./g, "").replace(",", ".");
+            return parseFloat(v) || 0;
+        }
+        function parseP(id) {
+            let v = document.getElementById(id).value.replace("%", "").replace(",", ".");
+            return parseFloat(v) || 0;
+        }
+        function format(v) { return v.toLocaleString('pt-br', { style: 'currency', currency: 'BRL' }); }
+
+        function calcularKarita() {
+            const nomeProd = document.getElementById('desc_produto').value || "Não Informado";
+            const compra = parseV('v_compra');
+            const qtdLote = parseFloat(document.getElementById('q_pecas').value) || 1;
+            const freteUnit = parseV('v_frete') / qtdLote;
+            const custoProdUnit = compra + freteUnit;
+
+            const ponto = parseV('v_ponto');
+            const luz = parseV('v_luz');
+            const agua = parseV('v_agua');
+            const net = parseV('v_net');
+            const sacola = parseV('v_sacola');
+            const moto = parseV('v_moto');
+            const salario = parseV('v_salario');
+            const totalFixosMensais = ponto + luz + agua + net + sacola + moto + salario;
+
+            const pTaxa = parseP('t_taxa') / 100;
+            const pLucro = parseP('t_lucro') / 100;
+            const pPix = parseP('t_pix') / 100;
+
+            if (compra === 0) { alert("Informe o valor de compra!"); return; }
+
+            const parteFixaUnitaria = (ponto + luz + agua + net + sacola + moto) / 80;
+            const salarioUnitario = salario / 80;
+
+            const CUT = custoProdUnit + parteFixaUnitaria + salarioUnitario;
+            const divisor = 1 - pTaxa - pLucro;
+            
+            if (divisor <= 0) { alert("Taxas muito altas!"); return; }
+
+            const precoVenda = CUT / divisor;
+            const precoPix = precoVenda * (1 - pPix);
+            const valorTaxa = precoVenda * pTaxa;
+            const valorLucroPuro = precoVenda * pLucro;
+            const precoSeguranca = CUT / (1 - pTaxa);
+
+            const faturamentoMinimo = totalFixosMensais / (pLucro > 0 ? pLucro : 0.3);
+            
+            const contribuicaoLote = parteFixaUnitaria * qtdLote;
+            const lucroTotalLote = valorLucroPuro * qtdLote;
+            const salarioTotalLote = salarioUnitario * qtdLote;
+
+            document.getElementById('resultado').classList.remove('hidden');
+            document.getElementById('res_nome_prod').innerText = nomeProd;
+            document.getElementById('res_venda').innerText = format(precoVenda);
+            document.getElementById('res_venda_pix').innerText = format(precoPix);
+            document.getElementById('res_forn').innerText = format(custoProdUnit);
+            document.getElementById('res_fixo_total').innerText = format(totalFixosMensais);
+            document.getElementById('res_faturamento').innerText = format(faturamentoMinimo);
+            document.getElementById('res_taxa_val').innerText = format(valorTaxa);
+            document.getElementById('res_min_lista').innerText = format(precoSeguranca);
+            document.getElementById('res_lucro_puro').innerText = format(valorLucroPuro);
+            
+            document.getElementById('res_salario_lote').innerText = format(salarioTotalLote);
+            document.getElementById('res_contribuicao_lote').innerText = format(contribuicaoLote);
+            document.getElementById('res_lucro_lote').innerText = format(lucroTotalLote);
+            
+            document.getElementById('res_liquido').innerText = format(valorLucroPuro + salarioUnitario);
+            
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        function baixarRelatorio() {
+            const nomeProd = document.getElementById('desc_produto').value || "Não Informado";
+            const qtd = document.getElementById('q_pecas').value;
+            let texto = `RELATÓRIO LEANDRA\nPRODUTO: ${nomeProd.toUpperCase()}\n`;
+            texto += `---------------------------\nPREÇO ETIQUETA: ${document.getElementById('res_venda').innerText}\n`;
+            texto += `PREÇO À VISTA: ${document.getElementById('res_venda_pix').innerText}\n`;
+            texto += `---------------------------\nVALORES PARA O LOTE DE ${qtd} UNIDADES:\n`;
+            texto += `- Seu Pró-labore (Salário): ${document.getElementById('res_salario_lote').innerText}\n`;
+            texto += `- Ajuda a pagar as contas: ${document.getElementById('res_contribuicao_lote').innerText}\n`;
+            texto += `- Lucro do lote: ${document.getElementById('res_lucro_lote').innerText}\n`;
+            texto += `---------------------------\nData: ${new Date().toLocaleDateString('pt-BR')}`;
+            const blob = new Blob([texto], { type: "text/plain" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `Relatorio_${nomeProd}.txt`;
+            link.click();
+        }
+    </script>
+</body>
+</html>
